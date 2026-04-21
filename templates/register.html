@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Registro Maestro | Logística Pro{% endblock %}
+
+{% block content %}
+<div class="ultra-wide-wrapper d-flex align-items-center justify-content-center animate-view">
+    <div class="mesh-bg">
+        <div class="blob b-green"></div>
+        <div class="blob b-blue"></div>
+        <div class="blob b-purple"></div>
+    </div>
+
+    <div class="register-glass-container p-5 shadow-pro">
+        <div class="text-center mb-5">
+            <div class="brand-logo-glow-green mb-4 mx-auto">
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h1 class="display-4 fw-bold text-gradient mb-0">Únete<span>.</span></h1>
+            <p class="text-secondary-dark fs-6 fw-bold opacity-75">Expande la Red de Logística</p>
+        </div>
+        
+        <form method="POST">
+            <div class="mb-4">
+                <label class="extra-small text-success-emphasis fw-bold mb-2 d-block">CORREO INSTITUCIONAL</label>
+                <div class="input-group-vibrant">
+                    <span class="input-icon icon-green"><i class="bi bi-envelope-at-fill"></i></span>
+                    <input type="email" name="email" class="form-control-vibrant-green" placeholder="nombre@logistica.pro" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="extra-small text-success-emphasis fw-bold mb-2 d-block">CONTRASEÑA DE ACCESO</label>
+                <div class="input-group-vibrant">
+                    <span class="input-icon icon-green"><i class="bi bi-shield-lock-fill"></i></span>
+                    <input type="password" name="password" class="form-control-vibrant-green" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <label class="extra-small text-success-emphasis fw-bold mb-2 d-block">PERFIL OPERATIVO</label>
+                <div class="input-group-vibrant">
+                    <span class="input-icon icon-green"><i class="bi bi-person-badge-fill"></i></span>
+                    <select name="rol" class="form-control-vibrant-green-select" required>
+                        <option value="" disabled selected>Seleccionar rol...</option>
+                        <option value="admin">Administrador de Red</option>
+                        <option value="repartidor">Estratega de Entrega</option>
+                        <option value="cliente">Cliente Partner</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-register-ultra w-100 mb-4">
+                CREAR TERMINAL <i class="bi bi-plus-circle-fill ms-2"></i>
+            </button>
+        </form>
+        
+        <div class="text-center pt-4 border-top border-light opacity-75">
+            <p class="text-muted small fw-bold">¿YA TIENES ACCESO? 
+                <a href="{{ url_for('index') }}" class="text-success-emphasis text-decoration-none">VOLVER AL LOGIN</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ultra-wide-wrapper { min-height: 95vh; position: relative; overflow: hidden; width: 100vw; margin-left: calc(-50vw + 50%); }
+    .mesh-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: #f8fafc; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.2; animation: move 20s infinite alternate; }
+    .b-green { width: 700px; height: 700px; background: #34c759; top: -150px; left: -150px; }
+    .b-blue { width: 500px; height: 500px; background: #0071e3; bottom: -100px; right: -100px; }
+    .b-purple { width: 400px; height: 400px; background: #5856d6; top: 40%; right: 10%; }
+    @keyframes move { from { transform: translate(0,0); } to { transform: translate(100px, 80px); } }
+
+    .register-glass-container { background: rgba(255,255,255,0.8); backdrop-filter: blur(25px); border-radius: 50px; border: 1px solid rgba(255,255,255,0.6); width: 100%; max-width: 480px; }
+    
+    .brand-logo-glow-green { width: 80px; height: 80px; background: linear-gradient(135deg, #34c759 0%, #28a745 100%); color: white; border-radius: 25px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; box-shadow: 0 15px 30px rgba(52,199,89,0.3); }
+
+    .input-group-vibrant { position: relative; display: flex; align-items: center; }
+    .input-icon.icon-green { position: absolute; left: 20px; color: #34c759; font-size: 1.2rem; z-index: 5; }
+    
+    .form-control-vibrant-green, .form-control-vibrant-green-select { width: 100%; background: rgba(245,245,247,0.8); border: 2px solid transparent; border-radius: 20px; padding: 15px 15px 15px 55px; font-weight: 600; font-size: 0.95rem; transition: 0.3s; appearance: none; }
+    .form-control-vibrant-green:focus, .form-control-vibrant-green-select:focus { background: white; border-color: #34c759; box-shadow: 0 0 20px rgba(52,199,89,0.1); outline: none; }
+
+    .btn-register-ultra { background: linear-gradient(135deg, #34c759 0%, #28a745 100%); color: white; border: none; padding: 20px; border-radius: 50px; font-weight: 800; letter-spacing: 1.5px; transition: 0.4s; box-shadow: 0 15px 35px rgba(52,199,89,0.3); }
+    .btn-register-ultra:hover { transform: translateY(-5px) scale(1.02); filter: brightness(1.1); box-shadow: 0 20px 45px rgba(52,199,89,0.5); }
+
+    .extra-small { font-size: 0.65rem; letter-spacing: 2px; font-weight: 800; }
+    .text-success-emphasis { color: #28a745 !important; font-weight: 800; }
+</style>
+{% endblock %}

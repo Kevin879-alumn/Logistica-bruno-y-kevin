@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Historial de Órdenes | Logística Pro{% endblock %}
+
+{% block content %}
+<div class="ultra-wide-wrapper animate-view">
+    <div class="mesh-bg">
+        <div class="blob b-blue"></div>
+        <div class="blob b-purple"></div>
+        <div class="blob b-orange"></div>
+    </div>
+
+    <div class="container py-5">
+        <div class="header-section mb-5 text-center position-relative">
+            <h1 class="display-3 fw-bold text-gradient mb-0">Mis Pedidos<span>.</span></h1>
+            <p class="text-secondary-dark fs-5 fw-bold opacity-75">Seguimiento inteligente de tus adquisiciones tecnológicas</p>
+        </div>
+
+        <div class="glass-container-table shadow-pro overflow-hidden">
+            <div class="table-responsive">
+                <table class="table align-middle custom-orders-table mb-0">
+                    <thead class="extra-small text-muted text-uppercase fw-bold">
+                        <tr>
+                            <th class="ps-5 border-0 pb-4">Artículo</th>
+                            <th class="border-0 pb-4">Referencia</th>
+                            <th class="border-0 pb-4">Fecha</th>
+                            <th class="border-0 pb-4">Estado</th>
+                            <th class="border-0 pb-4">Total</th>
+                            <th class="border-0 text-end pe-5 pb-4">Gestión</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if pedidos %}
+                            {% for p in pedidos %}
+                            <tr class="order-glass-row">
+                                <td class="ps-5">
+                                    <div class="product-preview-glow shadow-sm">
+                                        <img src="{{ url_for('static', filename='img/' ~ p.foto_preview) if p.foto_preview else 'https://ui-avatars.com' }}" 
+                                             class="img-fluid"
+                                             onerror="this.src='https://ui-avatars.com';">
+                                    </div>
+                                </td>
+                                
+                                <td class="fw-bold">
+                                    <span class="badge-order-id">#{{ p.datos.folio if p.datos.folio else p.datos.pedido_id }}</span>
+                                </td>
+                                
+                                <td class="text-muted small fw-bold">
+                                    <i class="bi bi-calendar3 me-2 text-primary"></i>{{ p.datos.fecha_pedido.strftime('%d %b, %Y') }}
+                                </td>
+                                
+                                <td>
+                                    <span class="status-pill-vibrant {{ p.datos.estado.lower().replace(' ', '-') }}">
+                                        <span class="dot-status"></span> {{ p.datos.estado }}
+                                    </span>
+                                </td>
+                                
+                                <td class="fw-bold">
+                                    <span class="h5 fw-bold text-dark mb-0">${{ "{:,.2f}".format(p.datos.total if p.datos.total else 0.0) }}</span>
+                                </td>
+                                
+                                <td class="text-end pe-5">
+                                    <a href="{{ url_for('detalle_pedido', pedido_id=p.datos.pedido_id) }}" 
+                                       class="btn-detail-ultra">
+                                        DETALLES <i class="bi bi-arrow-right-short ms-1"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5">
+                                    <div class="empty-orders-glow mx-auto mb-4">
+                                        <i class="bi bi-box2-heart"></i>
+                                    </div>
+                                    <h3 class="fw-bold text-dark">Sin actividad reciente</h3>
+                                    <p class="text-muted mb-4">Tus próximas compras aparecerán registradas aquí.</p>
+                                    <a href="{{ url_for('catalogo') }}" class="btn-primary-vibrant">EXPLORAR TIENDA</a>
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ultra-wide-wrapper { min-height: 100vh; position: relative; overflow: hidden; width: 100vw; margin-left: calc(-50vw + 50%); }
+    .mesh-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: #f8fafc; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.2; animation: move 20s infinite alternate; }
+    .b-blue { width: 700px; height: 700px; background: #0071e3; top: -150px; left: -150px; }
+    .b-purple { width: 500px; height: 500px; background: #5856d6; bottom: -100px; right: -100px; }
+    .b-orange { width: 400px; height: 400px; background: #ff9500; top: 40%; right: 10%; }
+    @keyframes move { from { transform: translate(0,0); } to { transform: translate(100px, 80px); } }
+
+    .glass-container-table { background: rgba(255,255,255,0.8); backdrop-filter: blur(25px); border-radius: 45px; border: 1px solid rgba(255,255,255,0.5); }
+    
+    .custom-orders-table { border-collapse: separate; }
+    .order-glass-row { transition: 0.3s; }
+    .order-glass-row td { padding: 25px 0 !important; border-bottom: 1px solid rgba(0,0,0,0.04) !important; }
+    .order-glass-row:hover { background: rgba(255,255,255,0.5); }
+
+    .product-preview-glow { width: 65px; height: 65px; background: white; border-radius: 18px; display: flex; align-items: center; justify-content: center; padding: 10px; border: 1px solid #f0f0f5; }
+    .product-preview-glow img { width: 100%; height: 100%; object-fit: contain; }
+
+    .badge-order-id { background: #1d1d1f; color: white; padding: 6px 15px; border-radius: 12px; font-weight: 800; font-size: 0.75rem; }
+
+    .status-pill-vibrant { display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; min-width: 130px; justify-content: center; }
+    .status-pill-vibrant.pendiente { background: #fff7ed; color: #f97316; }
+    .status-pill-vibrant.en-camino { background: #eff6ff; color: #0071e3; }
+    .status-pill-vibrant.entregado { background: #f0fdf4; color: #34c759; }
+    .dot-status { width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 10px; animation: blink 1.5s infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+    .btn-detail-ultra { display: inline-flex; align-items: center; background: #1d1d1f; color: white; padding: 10px 22px; border-radius: 50px; font-weight: 800; font-size: 0.75rem; text-decoration: none; transition: 0.3s; }
+    .btn-detail-ultra:hover { background: #0071e3; transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,113,227,0.2); }
+
+    .empty-orders-glow { width: 100px; height: 100px; background: rgba(0,113,227,0.1); color: #0071e3; border-radius: 35px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+    .btn-primary-vibrant { display: inline-block; background: var(--accent-gradient); color: white; padding: 15px 40px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: 0.3s; box-shadow: 0 10px 25px rgba(0,113,227,0.2); }
+    .btn-primary-vibrant:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+    .extra-small { font-size: 0.65rem; letter-spacing: 2px; font-weight: 800; }
+</style>
+{% endblock %}

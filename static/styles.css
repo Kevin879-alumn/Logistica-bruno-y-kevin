@@ -1,0 +1,392 @@
+/* =========================================
+   1. CONFIGURACIÓN GLOBAL & FUENTES
+   ========================================= */
+@import url('https://googleapis.com');
+
+:root {
+    --apple-bg: #f5f5f7;
+    --apple-blue: #007aff;
+    --apple-blue-dark: #0056b3;
+    --apple-gray: #86868b;
+    --apple-text: #1d1d1f;
+    --apple-red: #ff3b30;
+    --apple-green: #34c759;
+    --apple-orange: #ff9500;
+    --glass: rgba(255, 255, 255, 0.75);
+    --shadow-soft: 0 8px 30px rgba(0,0,0,0.04);
+    --shadow-pro: 0 30px 60px rgba(0,0,0,0.12);
+    --radius-lg: 40px;
+    --radius-md: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   2. NAVEGACIÓN (GLASSMORPHISM PRO)
+   ========================================= */
+.navbar {
+    background: var(--glass) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    font-size: 1.6rem;
+}
+
+.navbar-brand span { color: var(--apple-blue); }
+
+/* =========================================
+   3. ESTADOS DE PEDIDO (PILLS APPLE)
+   ========================================= */
+.status-pill {
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    display: inline-block;
+    min-width: 115px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Clases que se activan con el .replace(' ', '-') de tu HTML */
+.pendiente { background: rgba(255, 149, 0, 0.12) !important; color: var(--apple-orange) !important; }
+.en-camino { background: rgba(0, 122, 255, 0.12) !important; color: var(--apple-blue) !important; }
+.entregado { background: rgba(52, 199, 89, 0.12) !important; color: var(--apple-green) !important; }
+.devolución-iniciada { background: rgba(255, 59, 48, 0.12) !important; color: var(--apple-red) !important; }
+
+/* =========================================
+   4. CARRUSEL Y TARJETAS DE PRODUCTO
+   ========================================= */
+.carousel-container {
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0 60px;
+    cursor: grab;
+    scrollbar-width: none;
+}
+
+.carousel-container::-webkit-scrollbar { display: none; }
+
+.carousel-track {
+    display: flex;
+    gap: 30px;
+    padding: 0 40px;
+    width: max-content;
+}
+
+.product-card {
+    background: white;
+    width: 310px;
+    border-radius: var(--radius-lg);
+    padding: 35px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-pro);
+}
+
+.image-circle {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 25px;
+    background: #f5f5f7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 15px;
+}
+
+.image-circle img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .image-circle img {
+    transform: scale(1.1);
+}
+
+/* =========================================
+   5. TABLAS (LOOK APPLE MUSIC)
+   ========================================= */
+.table {
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.table tbody tr {
+    background: white;
+    box-shadow: var(--shadow-soft);
+    transition: 0.3s;
+}
+
+.table tbody tr td {
+    padding: 20px;
+    border: none;
+}
+
+.table tbody tr td:first-child { border-radius: 20px 0 0 20px; }
+.table tbody tr td:last-child { border-radius: 0 20px 20px 0; }
+
+/* =========================================
+   6. BOTONES PREMIUM
+   ========================================= */
+.btn-primary, .btn-dark.rounded-pill, .btn-add {
+    border: none !important;
+    border-radius: 50px !important;
+    padding: 12px 28px !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-primary {
+    background: var(--apple-blue) !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background: var(--apple-blue-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,122,255,0.2);
+}
+
+/* Estilo para los inputs */
+input, select {
+    border-radius: 12px !important;
+    border: 1px solid #d1d1d6 !important;
+    padding: 10px 15px !important;
+    background: #fbfbfd !important;
+}
+/* =========================================
+   7. DASHBOARD (TARJETAS DE ESTADÍSTICAS)
+   ========================================= */
+.icon-circle {
+    width: 60px; height: 60px; 
+    background: #f5f5f7;
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center;
+    justify-content: center; 
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.action-card {
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 100%;
+}
+
+.action-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-pro) !important;
+}
+
+/* =========================================
+   8. CARRITO Y RESUMEN DE PAGO
+   ========================================= */
+.cart-container {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.summary-section {
+    background: #1d1d1f;
+    color: white;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+}
+
+.img-mini-cart {
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    object-fit: contain;
+    background: #f5f5f7;
+    padding: 5px;
+}
+
+/* =========================================
+   9. LOGIN Y REGISTRO (APPLE LOOK)
+   ========================================= */
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+}
+
+.form-floating > label {
+    color: var(--apple-gray);
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   10. ALERTAS Y MENSAJES (FLASH)
+   ========================================= */
+.alert-info {
+    border-radius: 20px;
+    background: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    color: var(--apple-blue);
+    font-weight: 500;
+}
+
+/* Scrollbar personalizada para que no sea vea tosca */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--apple-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: #d1d1d6;
+    border-radius: 10px;
+}
+/* =========================================
+   11. DETALLES DE INTERACTIVIDAD (MICRO-ANIMACIONES)
+   ========================================= */
+/* Efecto de cristal para las alertas flotantes */
+.alert {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Animación para que las tarjetas de pedidos aparezcan suavemente */
+tr, .product-card, .action-card {
+    animation: fadeInSlide 0.5s ease forwards;
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo para los botones de "Ver Detalle" */
+.btn-light {
+    background: #f5f5f7 !important;
+    border: none !important;
+    color: var(--apple-blue) !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-light:hover {
+    background: #e8e8ed !important;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   12. RESPONSIVE (PARA QUE SE VEA BIEN EN CELULAR)
+   ========================================= */
+@media (max-width: 768px) {
+    :root {
+        --radius-lg: 30px;
+    }
+    
+    .header-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .carousel-track {
+        gap: 20px;
+        padding: 0 20px;
+    }
+    
+    .product-card {
+        min-width: 260px;
+        padding: 25px;
+    }
+
+    .image-circle {
+        width: 150px;
+        height: 150px;
+    }
+
+    /* En celular las tablas se vuelven tarjetas */
+    .table-responsive {
+        border: none;
+    }
+}
+
+/* =========================================
+   13. UTILIDADES DE TEXTO APPLE
+   ========================================= */
+.text-gradient {
+    background: linear-gradient(180deg, #1d1d1f 0%, #86868b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text; /* <--- AGREGA ESTA LÍNEA */
+}
+
+
+
+
+
+.login-container form button, 
+.login-container form input[type="submit"] {
+    background-color: #1d1d1f !important;
+    color: #ffffff !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+    font-weight: 600 !important;
+    border: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin-top: 25px !important;
+    cursor: pointer !important;
+}
+
+.navbar .btn-primary, 
+.navbar .btn-unirse,
+.navbar a[href*="registro"] {
+    background-color: #007aff !important;
+    color: #ffffff !important;
+    padding: 8px 22px !important;
+    border-radius: 50px !important;
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    display: inline-block !important;
+    text-decoration: none !important;
+    border: none !important;
+    width: auto !important;
+}
+
+.navbar-toggler {
+    background-color: transparent !important;
+    border: 1px solid rgba(0,0,0,0.1) !important;
+}
+

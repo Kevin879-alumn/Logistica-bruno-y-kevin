@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Mi Carrito | Logística Pro{% endblock %}
+
+{% block content %}
+<div class="ultra-wide-wrapper animate-view">
+    <div class="mesh-bg">
+        <div class="blob b-blue"></div>
+        <div class="blob b-purple"></div>
+        <div class="blob b-orange"></div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="glass-container p-5 shadow-pro mb-4">
+                    <h1 class="display-3 fw-bold text-gradient mb-5">Bolsa de Compras<span>.</span></h1>
+                    
+                    <div class="table-responsive">
+                        <table class="table align-middle custom-cart-table">
+                            <thead class="extra-small text-muted text-uppercase fw-bold">
+                                <tr>
+                                    <th class="border-0 pb-4">Artículo</th>
+                                    <th class="border-0 text-center pb-4">Gestión</th>
+                                    <th class="border-0 text-end pb-4">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if productos %}
+                                    {% for p in productos %}
+                                    <tr class="cart-item-row">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="product-img-glow me-4">
+                                                    <img src="{{ url_for('static', filename='img/' ~ p.imagen_url) }}" alt="{{ p.nombre }}">
+                                                </div>
+                                                <div>
+                                                    <h5 class="fw-bold text-dark mb-1">{{ p.nombre }}</h5>
+                                                    <span class="badge bg-primary-subtle text-primary rounded-pill extra-small">ID: #{{ p.producto_id }}</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">
+                                            <form action="{{ url_for('eliminar_carrito', producto_id=p.producto_id) }}" method="POST">
+                                                <button type="submit" class="btn-remove-vibrant">
+                                                    <i class="bi bi-trash3-fill"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <span class="h4 fw-bold text-dark mb-0">${{ "%.2f"|format(p.precio) }}</span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center py-5">
+                                            <div class="empty-cart-glow mx-auto mb-4">
+                                                <i class="bi bi-bag-x-fill"></i>
+                                            </div>
+                                            <h3 class="fw-bold text-dark">Tu bolsa está vacía</h3>
+                                            <p class="text-muted mb-4">Explora nuestra tecnología de vanguardia.</p>
+                                            <a href="{{ url_for('catalogo') }}" class="btn-primary-vibrant px-5">IR A LA TIENDA</a>
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="checkout-glass-card p-5 shadow-pro sticky-top" style="top: 100px;">
+                    <h3 class="fw-bold text-white mb-5">Resumen de Orden</h3>
+                    
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-white-50 fw-bold">SUBTOTAL</span>
+                        <span class="text-white fw-bold">${{ "%.2f"|format(total) }}</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-5">
+                        <span class="text-white-50 fw-bold">ENVÍO PRO</span>
+                        <span class="text-success fw-bold">GRATIS</span>
+                    </div>
+                    
+                    <!-- TOTAL FINAL CORREGIDO -->
+                    <div class="total-display-glow mb-5">
+                        <span class="extra-small text-white-50 d-block mb-1">TOTAL FINAL</span>
+                        <h2 class="display-5 fw-bold text-primary-gradient mb-0">${{ "%.2f"|format(total) }}</h2>
+                    </div>
+                    
+                    <form action="{{ url_for('checkout') }}" method="POST">
+                        <button type="submit" class="btn-checkout-ultra w-100" {% if not productos %} disabled {% endif %}>
+                            FINALIZAR COMPRA <i class="bi bi-chevron-right ms-2"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="mt-5 d-flex justify-content-center gap-4 opacity-50">
+                        <i class="bi bi-shield-check text-white fs-4"></i>
+                        <i class="bi bi-apple text-white fs-4"></i>
+                        <i class="bi bi-credit-card-2-back text-white fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ultra-wide-wrapper { min-height: 100vh; position: relative; overflow: hidden; width: 100vw; margin-left: calc(-50vw + 50%); }
+    .mesh-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: #f8fafc; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.2; animation: move 20s infinite alternate; }
+    .b-blue { width: 700px; height: 700px; background: #0071e3; top: -150px; left: -150px; }
+    .b-purple { width: 500px; height: 500px; background: #5856d6; bottom: -100px; right: -100px; }
+    .b-orange { width: 400px; height: 400px; background: #ff9500; top: 40%; right: 10%; }
+    @keyframes move { from { transform: translate(0,0); } to { transform: translate(100px, 80px); } }
+
+    .glass-container { background: rgba(255,255,255,0.75); backdrop-filter: blur(20px); border-radius: 45px; border: 1px solid rgba(255,255,255,0.5); }
+    
+    .custom-cart-table { border-collapse: separate; border-spacing: 0 20px; }
+    .cart-item-row td { padding: 25px 0 !important; border-bottom: 1px solid rgba(0,0,0,0.05) !important; }
+
+    .product-img-glow { width: 100px; height: 100px; background: white; border-radius: 25px; display: flex; align-items: center; justify-content: center; padding: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .product-img-glow img { width: 100%; height: 100%; object-fit: contain; }
+
+    .btn-remove-vibrant { width: 45px; height: 45px; border-radius: 15px; border: none; background: #fef2f2; color: #ef4444; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+    .btn-remove-vibrant:hover { background: #ef4444; color: white; transform: scale(1.1); }
+
+    .checkout-glass-card { background: linear-gradient(145deg, #1d1d1f 0%, #2d2d30 100%) !important; border-radius: 45px; border: 1px solid rgba(255,255,255,0.1); }
+    
+    /* CORRECCIÓN VISUAL PARA EL TOTAL */
+    .total-display-glow { background: rgba(255,255,255,0.05); border-radius: 25px; padding: 30px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+    .text-primary-gradient { background: linear-gradient(135deg, #0071e3 0%, #409eff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; color: #0071e3; }
+
+    .btn-checkout-ultra { background: linear-gradient(135deg, #0071e3 0%, #409eff 100%); color: white; border: none; padding: 20px; border-radius: 50px; font-weight: 800; transition: 0.4s; }
+    .btn-checkout-ultra:hover { transform: translateY(-5px); filter: brightness(1.1); }
+
+    .extra-small { font-size: 0.65rem; letter-spacing: 1.5px; font-weight: 800; }
+</style>
+{% endblock %}

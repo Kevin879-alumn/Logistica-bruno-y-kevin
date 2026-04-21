@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Orden #{{ pedido.folio if pedido.folio else pedido.pedido_id }} | Detalle{% endblock %}
+
+{% block content %}
+<div class="ultra-wide-wrapper animate-view">
+    <div class="mesh-bg">
+        <div class="blob b-blue"></div>
+        <div class="blob b-purple"></div>
+        <div class="blob b-orange"></div>
+    </div>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <a href="{{ url_for('mis_pedidos') }}" class="btn-back-glass mb-4">
+                    <i class="bi bi-chevron-left"></i> VOLVER A MIS PEDIDOS
+                </a>
+
+                <div class="detail-glass-card shadow-pro p-5">
+                    <div class="status-accent-line {{ pedido.estado.lower().replace(' ', '-') }}"></div>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-7">
+                            <h1 class="display-4 fw-bold text-dark mb-0">Detalle de Orden<span class="text-primary">.</span></h1>
+                            <div class="d-flex align-items-center mt-2">
+                                <span class="badge-folio-xl me-3">REF: #{{ pedido.folio if pedido.folio else pedido.pedido_id }}</span>
+                                <span class="text-muted small fw-bold"><i class="bi bi-calendar3 me-1"></i> {{ pedido.fecha_pedido.strftime('%d %b, %Y') }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-5 text-md-end">
+                            <div class="status-pill-xl {{ pedido.estado.lower().replace(' ', '-') }}">
+                                <span class="dot-pulse"></span> {{ pedido.estado }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-items-wrapper mb-5">
+                        <h6 class="extra-small text-primary text-uppercase mb-4">Artículos Seleccionados</h6>
+                        {% for d in detalles %}
+                        <div class="item-row-glass d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <div class="item-img-glow me-4">
+                                    <img src="{{ url_for('static', filename='img/' ~ d.imagen) }}" 
+                                         onerror="this.onerror=null;this.src='https://ui-avatars.com{{ d.info.producto|urlencode }}&background=f5f5f7&color=007aff&bold=true';">
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold text-dark mb-1">{{ d.info.producto }}</h5>
+                                    <span class="text-muted small">Cantidad: <span class="fw-bold text-dark">{{ d.info.cantidad }}</span></span>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="h4 fw-bold text-dark">${{ "%.2f"|format(d.info.subtotal) }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row align-items-center pt-4 border-top border-light">
+                        <div class="col-md-6">
+                            {% if pedido.estado.lower() == 'entregado' %}
+                            <div class="return-info-pill">
+                                <i class="bi bi-shield-check-fill me-2"></i> GARANTÍA DE 30 DÍAS ACTIVA
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <label class="extra-small text-muted d-block mb-1">TOTAL DE LA TRANSACCIÓN</label>
+                            <h2 class="display-4 fw-bold text-primary-gradient mb-0">${{ "%.2f"|format(pedido.total) }}</h2>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-2">
+                        {% if pedido.estado.lower() == 'entregado' %}
+                        <div class="action-box-gradient p-4 text-center">
+                            <h5 class="fw-bold text-white mb-2">¿Quieres realizar una devolución?</h5>
+                            <p class="text-white-50 small mb-4">El proceso es 100% digital y gratuito para miembros Pro.</p>
+                            <form action="{{ url_for('procesar_devolucion', pedido_id=pedido.pedido_id) }}" method="POST">
+                                <button type="submit" class="btn-action-white">
+                                    INICIAR SOLICITUD <i class="bi bi-arrow-counterclockwise ms-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                        {% elif pedido.estado.lower() == 'devolución iniciada' %}
+                        <div class="alert-status-glass warning">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-hourglass-split fs-3 me-3"></i>
+                                <div>
+                                    <h6 class="fw-bold mb-1">Devolución en Proceso</h6>
+                                    <p class="extra-small mb-0 opacity-75">Un agente de logística se pondrá en contacto para la recolección.</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .ultra-wide-wrapper { min-height: 100vh; position: relative; overflow: hidden; width: 100vw; margin-left: calc(-50vw + 50%); }
+    .mesh-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: #f8fafc; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.15; animation: move 20s infinite alternate; }
+    .b-blue { width: 700px; height: 700px; background: #0071e3; top: -150px; left: -150px; }
+    .b-purple { width: 500px; height: 500px; background: #5856d6; bottom: -100px; right: -100px; }
+    .b-orange { width: 400px; height: 400px; background: #ff9500; top: 30%; right: 5%; }
+    @keyframes move { from { transform: translate(0,0); } to { transform: translate(80px, 60px); } }
+
+    .btn-back-glass { display: inline-flex; align-items: center; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.5); color: #1d1d1f; font-weight: 800; font-size: 0.75rem; text-decoration: none; transition: 0.3s; }
+    .btn-back-glass:hover { background: white; transform: translateX(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+    .detail-glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(25px); border-radius: 50px; border: 1px solid rgba(255,255,255,0.6); position: relative; overflow: hidden; }
+    
+    .status-accent-line { position: absolute; top: 0; left: 0; width: 100%; height: 8px; }
+    .status-accent-line.entregado { background: #34c759; }
+    .status-accent-line.en-camino { background: #0071e3; }
+    .status-accent-line.pendiente { background: #ff9500; }
+
+    .badge-folio-xl { background: #f5f5f7; color: #1d1d1f; padding: 6px 15px; border-radius: 12px; font-weight: 800; font-size: 0.8rem; }
+    
+    .status-pill-xl { display: inline-flex; align-items: center; padding: 10px 25px; border-radius: 50px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+    .status-pill-xl.entregado { background: #f0fdf4; color: #34c759; }
+    .status-pill-xl.en-camino { background: #eff6ff; color: #0071e3; }
+    .dot-pulse { width: 8px; height: 8px; background: currentColor; border-radius: 50%; margin-right: 10px; animation: blink 1.5s infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+    .item-row-glass { background: rgba(255,255,255,0.5); border-radius: 30px; padding: 25px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.3); transition: 0.3s; }
+    .item-row-glass:hover { background: white; transform: scale(1.01); box-shadow: 0 10px 30px rgba(0,0,0,0.03); }
+
+    .item-img-glow { width: 90px; height: 90px; background: white; border-radius: 22px; display: flex; align-items: center; justify-content: center; padding: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
+    .item-img-glow img { width: 100%; height: 100%; object-fit: contain; }
+
+    .text-primary-gradient { background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .return-info-pill { display: inline-flex; align-items: center; background: #f0fdf4; color: #34c759; padding: 10px 20px; border-radius: 15px; font-weight: 800; font-size: 0.75rem; }
+
+    .action-box-gradient { background: linear-gradient(135deg, #1d1d1f 0%, #3a3a3c 100%); border-radius: 35px; }
+    .btn-action-white { background: white; color: #1d1d1f; border: none; padding: 15px 40px; border-radius: 50px; font-weight: 800; transition: 0.3s; }
+    .btn-action-white:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(255,255,255,0.2); }
+
+    .alert-status-glass { padding: 25px; border-radius: 30px; }
+    .alert-status-glass.warning { background: #fffbeb; color: #b45309; border: 1px solid #fef3c7; }
+
+    .extra-small { font-size: 0.65rem; letter-spacing: 1.5px; font-weight: 800; }
+</style>
+{% endblock %}

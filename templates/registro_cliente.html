@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Registro de Cliente | Logística Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center py-5 animate-view" style="min-height: 85vh;">
+    <div class="col-md-8 col-lg-6 position-relative">
+        <!-- 1. Círculo de color dinámico de fondo -->
+        <div class="position-absolute top-50 start-50 translate-middle" 
+             style="width: 400px; height: 400px; background: var(--apple-blue); filter: blur(140px); opacity: 0.1; z-index: -1;">
+        </div>
+
+        <!-- Tarjeta Premium -->
+        <div class="card border-0 shadow-pro p-5 rounded-5 bg-white">
+            
+            <!-- Encabezado con Impacto -->
+            <div class="mb-5 text-center">
+                <div class="bg-primary-subtle text-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                     style="width: 60px; height: 60px; font-size: 1.8rem;">
+                    <i class="bi bi-person-heart"></i>
+                </div>
+                <h1 class="fw-heavy text-gradient mb-0" style="font-size: 2.8rem;">Crea tu cuenta<span>.</span></h1>
+                <p class="text-muted fs-5">Únete a la logística del futuro y compra hoy.</p>
+            </div>
+
+            <form action="{{ url_for('registro_cliente') }}" method="POST">
+                <div class="row g-4">
+                    <!-- Sección de Datos Personales con Iconos de Color -->
+                    <div class="col-md-12">
+                        <label class="extra-small text-primary mb-2 d-block"><i class="bi bi-person-fill me-1"></i> Nombre Completo</label>
+                        <input type="text" name="nombre" class="form-control-premium" placeholder="Ej. Juan Pérez" required>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="extra-small text-primary mb-2 d-block"><i class="bi bi-envelope-fill me-1"></i> Correo Electrónico</label>
+                        <input type="email" name="email" class="form-control-premium" placeholder="juan@ejemplo.com" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="extra-small text-primary mb-2 d-block"><i class="bi bi-telephone-fill me-1"></i> Teléfono</label>
+                        <input type="text" name="telefono" class="form-control-premium" placeholder="55 1234 5678">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="extra-small text-primary mb-2 d-block"><i class="bi bi-shield-lock-fill me-1"></i> Contraseña</label>
+                        <input type="password" name="password" class="form-control-premium" placeholder="••••••••" required>
+                    </div>
+
+                    <!-- Sección de Entrega con Acento de Color -->
+                    <div class="col-md-12">
+                        <label class="extra-small text-primary mb-2 d-block"><i class="bi bi-geo-alt-fill me-1"></i> Dirección de Envío Express</label>
+                        <textarea name="direccion" class="form-control-premium" rows="2" placeholder="Calle, Número, Colonia..."></textarea>
+                        <div class="text-muted extra-small mt-2">
+                             <i class="bi bi-info-circle text-primary me-1"></i> Tus paquetes llegarán directo aquí.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón de Acción con Gradiente -->
+                <div class="mt-5">
+                    <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-heavy shadow-lg border-0" 
+                            style="background: var(--accent-gradient) !important; letter-spacing: 1px;">
+                        COMENZAR EXPERIENCIA <i class="bi bi-chevron-right ms-2"></i>
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-5">
+                <p class="text-muted small">¿Ya eres parte de nosotros? 
+                    <a href="{{ url_for('index') }}" class="text-primary fw-heavy text-decoration-none">Inicia sesión</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Estilos Premium para los Inputs */
+    .form-control-premium {
+        width: 100%;
+        border-radius: 15px;
+        border: 1px solid #f0f0f5;
+        background: #fbfbfd;
+        padding: 12px 18px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-premium:focus {
+        background: #fff;
+        border-color: var(--apple-blue);
+        box-shadow: 0 0 15px rgba(0, 113, 227, 0.1);
+        outline: none;
+    }
+
+    /* Animación de entrada */
+    .animate-view {
+        animation: fadeInSlide 0.8s ease-out;
+    }
+
+    @keyframes fadeInSlide {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}

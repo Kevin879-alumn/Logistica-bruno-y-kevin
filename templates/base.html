@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Logística Pro{% endblock %}</title>
+    
+    <!-- 1. Google Fonts CORREGIDO (Poppins) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    
+    <!-- 2. Bootstrap 5 e Iconos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    
+    <!-- 3. TU ARCHIVO DE ESTILOS (Asegúrate de que la ruta sea correcta) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <style>
+        /* Toque de color extra para el fondo global sugerido por el profe */
+        body {
+            background: linear-gradient(135deg, #f5f5f7 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        
+        /* Animación suave para las alertas */
+        .alert {
+            border-left: 5px solid var(--apple-blue) !important;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar con efecto de cristal y acentos de color -->
+    <nav class="navbar navbar-expand-lg sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-heavy" href="/">
+                <i class="bi bi-box-seam-fill text-primary me-2"></i>LOGÍSTICA<span class="text-primary">.</span>
+            </a>
+            
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    {% if 'usuario' not in session %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Iniciar Sesión</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link btn btn-primary text-white px-4 rounded-pill ms-lg-3 shadow-sm" href="{{ url_for('registro_cliente') }}">Unirse ahora</a>
+                        </li>
+                    {% else %}
+                        
+                        {% if session['rol'] == 'admin' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin_pedidos') }}"><i class="bi bi-cart-check"></i> Pedidos</a></li>
+                            <li class="nav-item"><a class="nav-link text-primary fw-bold" href="{{ url_for('agregar_producto') }}"><i class="bi bi-plus-circle-fill"></i> Producto</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('catalogo') }}">Tienda</a></li>
+
+                        {% elif session['rol'] == 'cliente' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('catalogo') }}">Catálogo</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('carrito') }}"><i class="bi bi-cart3"></i> Carrito</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('mis_pedidos') }}">Mis Pedidos</a></li>
+
+                        {% elif session['rol'] == 'repartidor' %}
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold text-primary" href="{{ url_for('dashboard_repartidor') }}">
+                                    <i class="bi bi-truck"></i> Mis Entregas
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        <li class="nav-item ms-lg-4">
+                            <a class="btn btn-outline-danger btn-sm rounded-pill px-3 fw-bold" href="{{ url_for('logout') }}">
+                                <i class="bi bi-box-arrow-right"></i> Salir
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor Principal con animación -->
+    <main class="container mt-5 pb-5">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-info alert-dismissible fade show mb-4 shadow-sm border-0" role="alert">
+                        <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="animate-view">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- Busca el footer al final de base.html y pega esto -->
+<footer class="py-4 mt-auto">
+    <div class="container text-center">
+        <p class="extra-small text-muted mb-0" style="letter-spacing: 2px; font-weight: 700;">
+            SISTEMA DESARROLLADO POR <span class="text-primary">BRUNO</span>
+        </p>
+    </div>
+</footer>
+
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

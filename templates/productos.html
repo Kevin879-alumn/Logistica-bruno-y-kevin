@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo Pro | Innovación{% endblock %}
+
+{% block content %}
+<div class="catalog-wrapper">
+    <!-- 1. Header con un Gradiente Animado de Fondo -->
+    <div class="text-center mb-5 position-relative py-4">
+        <div class="glow-sphere"></div>
+        <h1 class="display-3 fw-heavy text-gradient-vibrant">Colección Futura<span>.</span></h1>
+        <p class="text-secondary fs-5 fw-bold">Experimenta la potencia del color y la tecnología.</p>
+    </div>
+
+    <!-- 2. Carrusel con sombreado de color en los bordes -->
+    <div class="carousel-container" id="carousel">
+        <div class="carousel-track">
+            {% for p in productos %}
+            <div class="product-card-vibrant" style="--loop-index: {{ loop.index }};">
+                
+                <!-- Etiqueta de Stock Neón -->
+                <div class="stock-badge {% if p.stock <= 0 %}status-out{% elif p.stock < 5 %}status-low{% else %}status-ok{% endif %}">
+                    {% if p.stock > 0 %} <i class="bi bi-lightning-fill"></i> {{ p.stock }} DISPONIBLES {% else %} AGOTADO {% endif %}
+                </div>
+
+                <!-- Contenedor de Imagen con Halo de Luz -->
+                <div class="image-halo-container">
+                    <div class="halo-effect"></div>
+                    <div class="image-inner">
+                        <img 
+                            src="{{ p.imagen_url if p.imagen_url.startswith('http') else url_for('static', filename='img/' ~ p.imagen_url) }}" 
+                            alt="{{ p.nombre }}"
+                            onerror="this.src='https://ui-avatars.com';"
+                        >
+                    </div>
+                </div>
+
+                <div class="product-body mt-4">
+                    <h3 class="product-title">{{ p.nombre }}</h3>
+                    <div class="price-box mb-4">
+                        <span class="currency">$</span>
+                        <span class="amount">{{ "{:,.2f}".format(p.precio) }}</span>
+                    </div>
+                    
+                    <form action="{{ url_for('agregar_carrito', producto_id=p.producto_id) }}" method="post">
+                        <button type="submit" class="btn-neon-blue w-100" {% if p.stock <= 0 %} disabled {% endif %}>
+                            {% if p.stock > 0 %}
+                                <i class="bi bi-cart-plus-fill"></i> LO QUIERO YA
+                            {% else %}
+                                ESPERANDO STOCK
+                            {% endif %}
+                        </button>
+                    </form>
+
+                    <!-- Control Admin con Estilo Futurista -->
+                    {% if session.get('rol') == 'admin' %}
+                    <div class="admin-glass-panel mt-4">
+                        <span class="admin-label">GESTIÓN MASTER</span>
+                        <form action="{{ url_for('actualizar_stock', producto_id=p.producto_id) }}" method="POST" class="d-flex gap-2">
+                            <input type="number" name="nuevo_stock" value="{{ p.stock }}" min="0" class="input-glass">
+                            <button type="submit" class="btn-update-glass">
+                                <i class="bi bi-arrow-repeat"></i>
+                            </button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+    /* VARIABLES DE COLOR VIBRANTE */
+    :root {
+        --neon-blue: #00d2ff;
+        --neon-purple: #9d50bb;
+        --neon-gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+        --vibrant-text: linear-gradient(to bottom, #1e3c72, #2a5298);
+    }
+
+    .catalog-wrapper { padding: 20px 0; }
+
+    /* Header con Glow */
+    .glow-sphere {
+        position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+        width: 400px; height: 200px; background: radial-gradient(circle, rgba(0,210,255,0.2) 0%, transparent 70%);
+        z-index: -1;
+    }
+
+    .text-gradient-vibrant {
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    /* Tarjeta Vibrante */
+    .product-card-vibrant {
+        min-width: 350px; background: #ffffff; border-radius: 40px; padding: 40px 30px;
+        text-align: center; border: 1px solid rgba(0,210,255,0.1);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: all 0.4s ease;
+        position: relative; overflow: hidden;
+    }
+
+    .product-card-vibrant:hover {
+        transform: translateY(-20px) scale(1.02);
+        box-shadow: 0 30px 60px rgba(0,210,255,0.15);
+        border-color: var(--neon-blue);
+    }
+
+    /* Halo de Luz en Imagen */
+    .image-halo-container { position: relative; width: 220px; height: 220px; margin: 0 auto; }
+    .halo-effect {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        background: var(--neon-gradient); opacity: 0.1; border-radius: 50%;
+        filter: blur(25px); transition: 0.5s;
+    }
+    .product-card-vibrant:hover .halo-effect { opacity: 0.3; transform: scale(1.2); }
+
+    .image-inner {
+        position: relative; z-index: 2; width: 100%; height: 100%;
+        background: #f8fafc; border-radius: 50%; display: flex; align-items: center;
+        justify-content: center; padding: 30px;
+    }
+    .image-inner img { width: 100%; height: 100%; object-fit: contain; transition: 0.5s; }
+    .product-card-vibrant:hover img { transform: scale(1.1) rotate(-5deg); }
+
+    /* Precios y Botón Neón */
+    .price-box { font-family: 'Poppins', sans-serif; }
+    .currency { color: var(--neon-blue); font-weight: 700; font-size: 1.2rem; }
+    .amount { font-size: 2rem; font-weight: 800; color: #1e293b; }
+
+    .btn-neon-blue {
+        background: var(--neon-gradient); color: white; border: none;
+        padding: 18px; border-radius: 20px; font-weight: 800; font-size: 0.9rem;
+        letter-spacing: 1px; transition: 0.3s; box-shadow: 0 10px 20px rgba(0,210,255,0.2);
+    }
+    .btn-neon-blue:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0,210,255,0.4); filter: brightness(1.1); }
+
+    /* Etiquetas de Stock */
+    .stock-badge {
+        position: absolute; top: 25px; right: 25px; padding: 8px 15px; border-radius: 12px;
+        font-size: 0.6rem; font-weight: 900; z-index: 10; letter-spacing: 1px;
+    }
+    .status-ok { background: #dcfce7; color: #16a34a; box-shadow: 0 4px 10px rgba(22,163,74,0.1); }
+    .status-low { background: #fef3c7; color: #d97706; }
+    .status-out { background: #fee2e2; color: #dc2626; }
+
+    /* Panel Admin Glassmorphism */
+    .admin-glass-panel { background: #f1f5f9; padding: 15px; border-radius: 20px; border: 1px solid #e2e8f0; }
+    .admin-label { font-size: 0.6rem; font-weight: 800; color: #64748b; display: block; margin-bottom: 10px; }
+    .input-glass { width: 100%; border-radius: 12px; border: 1px solid #cbd5e1; padding: 8px; text-align: center; font-weight: 700; }
+</style>
+
+<script>
+    const slider = document.getElementById('carousel');
+    let isDown = false; let startX; let scrollLeft;
+    slider.addEventListener('mousedown', (e) => { isDown = true; startX = e.pageX - slider.offsetLeft; scrollLeft = slider.scrollLeft; });
+    slider.addEventListener('mouseleave', () => { isDown = false; });
+    slider.addEventListener('mouseup', () => { isDown = false; });
+    slider.addEventListener('mousemove', (e) => { if(!isDown) return; e.preventDefault(); const x = e.pageX - slider.offsetLeft; const walk = (x - startX) * 2; slider.scrollLeft = scrollLeft - walk; });
+</script>
+{% endblock %}

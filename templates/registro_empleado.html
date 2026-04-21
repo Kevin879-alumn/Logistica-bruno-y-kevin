@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Registrar Equipo | Logística Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-lg p-5 rounded-5 bg-white">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold" style="letter-spacing: -2px;">Nuevo Integrante<span>.</span></h1>
+                <p class="text-muted">Añade un nuevo administrador o repartidor al sistema.</p>
+            </div>
+            
+            <form action="{{ url_for('registro_empleado') }}" method="POST">
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-muted text-uppercase">Correo Electrónico</label>
+                    <input type="email" name="email" class="form-control rounded-4 border-light bg-light py-3 shadow-none" placeholder="correo@logistica.com" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-muted text-uppercase">Contraseña Temporal</label>
+                    <input type="password" name="password" class="form-control rounded-4 border-light bg-light py-3 shadow-none" placeholder="••••••••" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-muted text-uppercase">Asignar Rol</label>
+                    <select name="rol" class="form-select rounded-4 border-light bg-light py-3 shadow-none">
+                        <option value="repartidor">Repartidor (Entregas)</option>
+                        <option value="admin">Administrador (Gestión)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-dark w-100 rounded-pill py-3 fw-bold mt-3 shadow">Registrar en el Sistema</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

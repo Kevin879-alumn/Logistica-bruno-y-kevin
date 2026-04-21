@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Centro de Mando Pro{% endblock %}
+
+{% block content %}
+<!-- ESTE WRAPPER AHORA SÍ CUBRE TODA LA PANTALLA -->
+<div class="ultra-wide-wrapper animate-view">
+    
+    <!-- FONDO DE VANGUARDIA AL 100% -->
+    <div class="mesh-gradient-full">
+        <div class="blob b-1"></div>
+        <div class="blob b-2"></div>
+        <div class="blob b-3"></div>
+    </div>
+
+    <!-- CONTENIDO CENTRADO -->
+    <div class="container py-5">
+        <div class="text-center mb-5 position-relative">
+            <h1 class="display-3 fw-heavy text-gradient-futuristic mb-0">Centro de Control Master<span class="dot-accent">.</span></h1>
+            <p class="text-secondary-dark fs-5 fw-bold opacity-75">Inteligencia logística en tiempo real</p>
+        </div>
+
+        <!-- KPIs: Tarjetas de Cristal -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="kpi-glass-card">
+                    <div class="kpi-icon-modern bg-success-glow"><i class="bi bi-currency-dollar"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label-modern">Ingresos Totales</span>
+                        <h2 class="fw-heavy mb-0">${{ "{:,.2f}".format(ventas) }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="kpi-glass-card">
+                    <div class="kpi-icon-modern bg-primary-glow"><i class="bi bi-cart-check-fill"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label-modern">Órdenes Activas</span>
+                        <h2 class="fw-heavy mb-0">{{ pedidos }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="kpi-glass-card">
+                    <div class="kpi-icon-modern bg-warning-glow"><i class="bi bi-box-seam-fill"></i></div>
+                    <div class="kpi-content">
+                        <span class="kpi-label-modern">Items en Stock</span>
+                        <h2 class="fw-heavy mb-0">{{ items }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACCIONES: Tarjetas Líquidas -->
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="action-card-futuristic">
+                    <div class="liquid-header bg-dark-liquid"><i class="bi bi-people-fill"></i></div>
+                    <div class="action-body p-4 text-center">
+                        <h4 class="fw-heavy">Usuarios</h4>
+                        <a href="{{ url_for('registro_cliente') }}" class="btn-action-glass dark">Gestionar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="action-card-futuristic">
+                    <div class="liquid-header bg-blue-liquid"><i class="bi bi-person-badge-fill"></i></div>
+                    <div class="action-body p-4 text-center">
+                        <h4 class="fw-heavy">Equipo</h4>
+                        <a href="{{ url_for('registro_empleado') }}" class="btn-action-glass blue">Nuevo Empleado</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="action-card-futuristic">
+                    <div class="liquid-header bg-gold-liquid"><i class="bi bi-plus-square-fill"></i></div>
+                    <div class="action-body p-4 text-center">
+                        <h4 class="fw-heavy">Inventario</h4>
+                        <a href="{{ url_for('agregar_producto') }}" class="btn-action-glass gold">Surtir</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* RESET PARA OCUPAR TODO */
+    .ultra-wide-wrapper { 
+        min-height: 100vh; 
+        width: 100vw; 
+        margin-left: calc(-50vw + 50%); /* Truco para romper el container de base.html */
+        position: relative; 
+        overflow-x: hidden;
+    }
+
+    .mesh-gradient-full {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        z-index: -1; background: #f8fafc;
+    }
+
+    /* BLOBS DE COLOR REALMENTE GRANDES */
+    .blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.25; animation: float 15s infinite alternate; }
+    .b-1 { width: 800px; height: 800px; background: #34c759; top: -200px; left: -200px; }
+    .b-2 { width: 600px; height: 600px; background: #007aff; bottom: -100px; right: -100px; animation-delay: -5s; }
+    .b-3 { width: 400px; height: 400px; background: #ffcc00; top: 20%; right: 10%; animation-delay: -10s; }
+
+    @keyframes float { from { transform: translate(0,0); } to { transform: translate(100px, 50px); } }
+
+    /* ESTILOS DE TARJETAS (Glassmorphism) */
+    .kpi-glass-card {
+        background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 30px;
+        padding: 30px; display: flex; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    }
+
+    .action-card-futuristic {
+        background: white; border-radius: 40px; overflow: hidden; height: 100%;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05); transition: 0.3s;
+    }
+    .action-card-futuristic:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+
+    .text-gradient-futuristic {
+        background: linear-gradient(135deg, #1d1d1f, #007aff);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    
+    /* Iconos y Botones corregidos */
+    .kpi-icon-modern { width: 50px; height: 50px; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: white; margin-right: 15px; font-size: 1.2rem; }
+    .bg-success-glow { background: #34c759; box-shadow: 0 5px 15px rgba(52,199,89,0.3); }
+    .bg-primary-glow { background: #007aff; box-shadow: 0 5px 15px rgba(0,122,255,0.3); }
+    .bg-warning-glow { background: #ffcc00; box-shadow: 0 5px 15px rgba(255,204,0,0.3); }
+
+    .liquid-header { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 3rem; color: white; }
+    .bg-dark-liquid { background: #1d1d1f; }
+    .bg-blue-liquid { background: linear-gradient(135deg, #007aff, #5856d6); }
+    .bg-gold-liquid { background: linear-gradient(135deg, #ff9500, #ffcc00); }
+
+    .btn-action-glass { display: block; width: 100%; padding: 12px; border-radius: 50px; font-weight: 800; text-decoration: none; text-align: center; transition: 0.2s; }
+    .btn-action-glass.dark { border: 2px solid #1d1d1f; color: #1d1d1f; }
+    .btn-action-glass.blue { background: #007aff; color: white; }
+    .btn-action-glass.gold { background: #ffcc00; color: #1d1d1f; }
+</style>
+{% endblock %}
